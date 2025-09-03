@@ -1,0 +1,259 @@
+@import './variables';
+@import'./mixins';
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Cairo:wght@200..1000&family=Noto+Kufi+Arabic:wght@100..900&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap');
+//راس الصفحة
+.article-header{
+    margin-top: 100px;
+    .header{
+       &-category{
+        font-size: 20px;
+    }
+    &-title{
+        margin:30px auto 50px;
+    }
+    }
+   
+}
+//جسم الصفحة
+.article-main{
+    .article{
+        &-subtitle{
+        margin: 10px 0 30px;
+    }
+    &-datetime{
+        font-size: 20px;
+        padding: 10px 0px;
+        background-color: rgba($color:#000000,$alpha:0.1);
+        margin-bottom:40px;
+        position: relative;
+        &::before{
+         position: absolute;
+         content: '';
+         width: 10px;
+         height: 50px;
+         background-color: $main-color;
+         right: -14px;
+         top: 0px;
+        }
+    }
+    &-body{
+        p{
+            font-size: 22px;
+        }
+        h3{
+            font-size: 30px;
+        }
+        .suggested-stories{
+            margin-bottom: 50px;
+            .store-card{
+               .col-sm-8{
+                position: relative;
+                p{
+                    position: absolute;
+                    top:50%;
+                    font-size: 20px;
+                    font-weight: bold;
+                    transform: translateY(-50%);
+                }
+               }
+               &:hover{
+                 p{
+                    text-decoration: underline;
+                    color: #000000;
+                 }
+               }
+            }
+        }
+        .keyword{
+            font-size: 22px;
+            padding: 10px 25px;
+            background-color:  $light-gray-color;
+        }
+    }
+    }
+
+}
+// التعليقات
+.comments{
+    margin-bottom: 25px;
+    
+    .button{
+        @include button($main-color,$white-color,$main-color);
+        font-size: 22px;
+        margin-top: 10px;
+    }
+    .comment{
+        &-textarea{
+            display: block;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid $gray-color;
+            border-radius: 5px;
+        }
+        &-card{
+            margin-top: 25px;
+
+            .user-photo{
+                img{
+                    clip-path: circle();
+                }
+            }
+            .comment-text{
+                padding: 20px;
+                background-color: $light-gray-color;
+                border-radius: 10px;
+                position: relative;
+                margin-top: 15px;
+                margin-right: -15px;
+                
+                &::before{
+                    position: absolute;
+                    content: '';
+                    width: 20px;
+                    height: 20px;
+                    top: 15px;
+                    right: -10px;
+                    background-color: $light-gray-color;
+                    transform: rotate(45deg);
+                }
+                .user-name{
+                    font-size:18px;
+                    font-weight: bold;
+                }
+                p{
+                    font-size: 18px;
+                }
+                
+            }
+        }
+    }
+}
+.related-article{
+    .button{
+        @include button($main-color,$white-color,$main-color);
+        font-size: 22px;
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+}
+.most-read{
+    &-article{
+        position: relative;
+        margin-top: 25px;
+        &:hover{
+            h4{
+                text-decoration: underline;
+            }
+        }
+    }
+    &-text{
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        padding: 10px;
+        background-color: rgba($color:#000000,$alpha:0.5);
+        color: $white-color;
+        h4{
+            font-size: 22px;
+            display: block;
+            color: $white-color;
+        }
+    }
+}
+
+@media(max-width:992px){
+    .most-read{
+        &-text{
+            h4{
+                font-size: 16px !important;
+            }
+        }
+    }
+        .article-title {
+        font-size: 14px;
+    }
+}
+@media(max-width:768px){
+    .article-header{
+        .header-category{
+            font-size: 16px;
+        }
+        .header-title{
+           h2{
+            font-size: 24px;
+           }
+        }
+    }
+    .article-main{
+        .article-datetime{
+            padding: 5px;
+            time{
+                font-size: 16px;
+            }
+            &::before{
+                height: 40px;
+            }
+        }
+        .article-body{
+            article{
+                P{
+                    font-size: 18px;
+                }
+                h3{
+                    font-size: 24px;
+                }
+                
+            }
+        }
+    }
+    .comments{
+        .comment-card{
+          .comment-text{
+            span{
+                font-size: 16px !important;
+            }
+            p{
+                font-size: 14px;
+            }
+          }
+        }
+    }
+    .related-article{
+        .col-sm-4{
+            margin-bottom: 20px;
+        }
+    }
+    .most-read{
+        display: none;
+    }
+}
+@media (max-width:575px){
+    .article-main{
+         .suggested-stories{
+            margin-bottom: 20px;
+            .story-card{
+                margin-top: 20px !important;
+            }
+            p{
+                font-size: 12px !important;
+                position: relative;
+                color: $white-color;
+            }
+            &:hover{
+            p{
+                color: rgb(249, 251, 252) !important;
+            }
+         }
+         }
+        .article-body{
+            iframe{
+                height: 215px;
+                width: 390px;
+            }
+            .keyword{
+                font-size: 18px;
+                padding: 8px 20px;
+            }
+        }
+    }
+}
